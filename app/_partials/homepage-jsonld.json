@@ -45,8 +45,9 @@
         "https://www.linkedin.com/in/shilika/",
         "https://x.com/Shilika_jain",
         "https://cryptodaily.co.uk/author/ShilikaJain",
-        "https://calendly.com/shilikajain/30min/",
-        "https://t.me/shilika3"
+        "https://www.youtube.com/@shilikajain",
+        "https://dev.to/shilika",
+        "https://medium.com/@shilika"
       ]
     },
     {
@@ -79,8 +80,7 @@
       "knowsAbout": ["Web3 PR", "AI PR", "Cybersecurity PR", "APAC PR", "Token Launch PR"],
       "sameAs": [
         "https://www.linkedin.com/in/shilika/",
-        "https://x.com/Shilika_jain",
-        "https://t.me/shilika3"
+        "https://x.com/Shilika_jain"
       ],
       "contactPoint": {
         "@type": "ContactPoint",

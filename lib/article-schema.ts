@@ -13,6 +13,9 @@ export const SITE_AUTHOR = {
     'https://www.linkedin.com/in/shilika/',
     'https://x.com/Shilika_jain',
     'https://cryptodaily.co.uk/author/ShilikaJain',
+    'https://www.youtube.com/@shilikajain',
+    'https://dev.to/shilika',
+    'https://medium.com/@shilika',
   ],
 };
 
