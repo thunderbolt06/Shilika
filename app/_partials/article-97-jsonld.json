@@ -54,7 +54,7 @@
         { "@type": "Organization", "name": "TechCrunch" },
         { "@type": "Organization", "name": "Perplexity" },
         { "@type": "Organization", "name": "Google" },
-        { "@type": "Person", "name": "Shilika Jain" }
+        { "@type": "Person", "@id": "https://www.shilikajain.com/#person", "name": "Shilika Jain" }
       ],
       "author": {
         "@type": "Person",
