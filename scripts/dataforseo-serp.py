@@ -19,11 +19,13 @@ def host(i):
     m = re.match(r"https?://([^\s›/]+)", b)
     return (m.group(1).removeprefix("www.") if m else (i.get("website_name") or "?"))
 out = {}
+raw = {}  # full API responses, kept so later runs can re-parse without paying again
 for k, loc in KW:
     cmd = ["curl", "-s", "-X", "POST", "-H", f"Authorization: Basic {AUTH}", "-H", "Content-Type: application/json",
            "-d", json.dumps([{"keyword": k, "location_code": loc, "language_code": "en", "depth": 30}]),
            "https://api.dataforseo.com/v3/serp/google/organic/live/advanced"]
     d = json.loads(subprocess.run(cmd, capture_output=True, text=True).stdout)
+    raw[k] = d
     t = (d.get("tasks") or [{}])[0]
     r = (t.get("result") or [{}])[0] or {}
     items = r.get("items") or []
@@ -37,3 +39,4 @@ for k, loc in KW:
               "all_domains": [host(i) for i in org]}
     print(f"{k}: ours={[o['rank'] for o in ours]} aio={'Y' if aio else 'N'} cited={'shilikajain.com' in aio_refs} cost={t.get('cost')} top3={[x['domain'] for x in out[k]['top10'][:3]]}")
 json.dump(out, open(f"{OUT}/serp_buyer_keywords.json", "w"), indent=1)
+json.dump(raw, open(f"{OUT}/serp_raw.json", "w"))
